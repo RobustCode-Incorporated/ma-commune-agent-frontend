@@ -43,7 +43,9 @@
   
   <script>
   import axios from "axios";
-  
+
+  const API_BASE_URL = "https://ma-commune-backend.onrender.com/api";
+
   export default {
     name: "LoginAgent",
     data() {
@@ -56,7 +58,7 @@
     methods: {
       async login() {
         try {
-          const res = await axios.post("http://localhost:4000/api/agents/login", {
+          const res = await axios.post(`${API_BASE_URL}/agents/login`, {
             username: this.username,
             password: this.password,
           });

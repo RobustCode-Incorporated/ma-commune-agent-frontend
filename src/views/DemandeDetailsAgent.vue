@@ -21,7 +21,7 @@
       
       <div v-if="demande.documentPath" class="document-link-container">
         <a 
-          :href="`http://localhost:4000/documents/${demande.documentPath}`"
+          :href="`https://ma-commune-backend.onrender.com/documents/${demande.documentPath}`"
           target="_blank"
           class="document-link">
           📥 Voir le document généré
@@ -106,7 +106,7 @@ export default {
     async fetchStatuts() {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://localhost:4000/api/statuts", {
+        const res = await axios.get("https://ma-commune-backend.onrender.com/api/statuts", {
           headers: { Authorization: `Bearer ${token}` }
         });
         this.statuts = res.data;
@@ -120,7 +120,7 @@ export default {
       this.loading = true;
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get(`http://localhost:4000/api/demandes/${this.$route.params.id}`, {
+        const res = await axios.get(`https://ma-commune-backend.onrender.com/api/demandes/${this.$route.params.id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         this.demande = res.data;
@@ -147,7 +147,7 @@ export default {
         if (this.comment !== undefined) payload.commentaires = this.comment;
 
         // Première requête : Mise à jour des commentaires et du statut de la demande
-        await axios.put(`http://localhost:4000/api/demandes/${this.demande.id}`, payload, {
+        await axios.put(`https://ma-commune-backend.onrender.com/api/demandes/${this.demande.id}`, payload, {
           headers: { Authorization: `Bearer ${token}` }
         });
 
@@ -172,7 +172,7 @@ export default {
           try {
             console.log('DEBUG (frontend): Déclenchement de la génération de document...');
             const genRes = await axios.put(
-              `http://localhost:4000/api/demandes/${this.demande.id}/generate-document`,
+              `https://ma-commune-backend.onrender.com/api/demandes/${this.demande.id}/generate-document`,
               {},
               {
                 headers: { Authorization: `Bearer ${token}` }

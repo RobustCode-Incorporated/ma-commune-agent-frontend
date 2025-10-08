@@ -124,7 +124,7 @@ export default {
     async fetchStatuts() {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://localhost:4000/api/statuts", {
+        const res = await axios.get("https://ma-commune-backend.onrender.com/api/statuts", {
           headers: { Authorization: `Bearer ${token}` }
         });
         this.statuts = res.data;
@@ -136,7 +136,7 @@ export default {
       this.loading = true;
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://localhost:4000/api/agents/assigned-demandes", {
+        const res = await axios.get("https://ma-commune-backend.onrender.com/api/agents/assigned-demandes", {
           headers: { Authorization: `Bearer ${token}` }
         });
         console.log("Demandes reçues :", res.data);

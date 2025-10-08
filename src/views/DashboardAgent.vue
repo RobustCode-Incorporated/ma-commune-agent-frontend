@@ -60,6 +60,8 @@
 <script>
 import axios from "axios";
 
+const API_BASE_URL = "https://ma-commune-backend.onrender.com/api";
+
 export default {
   name: "DashboardAgent",
   data() {
@@ -77,10 +79,9 @@ export default {
     async fetchStats() {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://localhost:4000/api/agents/dashboard", {
+        const res = await axios.get(`${API_BASE_URL}/agents/dashboard`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        // ⚠️ Vérifie que l'API renvoie bien les 3 champs
         this.stats.demandesATraiter = res.data.demandesSoumises || 0;
         this.stats.demandesTraiteesParAgent = res.data.demandesEnTraitement || 0;
         this.stats.demandesValidees = res.data.demandesValidees || 0;
@@ -91,7 +92,7 @@ export default {
     async fetchDemandes() {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://localhost:4000/api/agents/assigned-demandes", {
+        const res = await axios.get(`${API_BASE_URL}/agents/assigned-demandes`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         this.demandes = res.data;
